@@ -53,6 +53,30 @@ Buka `http://localhost:5173` untuk frontend dan `http://127.0.0.1:8000/docs` unt
 
 Untuk menjalankan satu proses secara terpisah, gunakan `make api` atau `make web`. Untuk menghentikan PostgreSQL, jalankan `make db-down`.
 
+### Web saja
+
+Pastikan `.env` sudah ada, lalu dari root repository jalankan:
+
+```sh
+bun install
+make web
+```
+
+Buka alamat `http://localhost:<WEB_PORT>`. Web tetap bisa dibuka tanpa FastAPI, tetapi indikator API akan menunjukkan bahwa backend belum terhubung. Agar request API berhasil, `VITE_API_BASE_URL` di `.env` harus mengarah ke backend yang sedang berjalan.
+
+### Backend saja
+
+Pastikan `.env` sudah ada, lalu dari root repository jalankan:
+
+```sh
+uv sync --project apps/server
+make db-up
+make db-upgrade
+make api
+```
+
+API berjalan di `http://<API_HOST>:<API_PORT>` dan dokumentasi tersedia di `/docs`. PostgreSQL diperlukan untuk health check dan penyimpanan metadata upload. Isi kredensial Cloudinary di `.env` jika ingin mencoba endpoint upload. Hentikan API dengan `Ctrl+C`; PostgreSQL bisa dibiarkan hidup atau dihentikan dengan `make db-down`.
+
 ## Packages
 
 - `packages/db` owns the shared SQLAlchemy base, engine factory, and `UploadedAsset` model. Alembic migrations live in `apps/server/migrations`.
