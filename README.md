@@ -24,15 +24,34 @@ compose.yaml    Local PostgreSQL service
 
 ## Run locally
 
-1. Copy `.env.example` to `.env`; set hosts, ports, database credentials, and Cloudinary credentials there. Runtime configuration has no code defaults.
-2. Start PostgreSQL with `make db-up`.
-3. Install monorepo dependencies with `bun install`.
-4. Install the API and local database package with `uv sync --project apps/server`.
-5. Apply the PostgreSQL schema with `make db-upgrade`.
-6. In one terminal, run `make api`; in another, run `make web`.
-7. Open the Vite URL shown in the terminal, normally `http://localhost:5173`.
+Jalankan perintah berikut dari root repository. Jika file `.env` belum ada, buat dari template:
 
-The API docs are available at `http://localhost:8000/docs`. `GET /api/health` checks PostgreSQL connectivity. `POST /api/uploads` accepts a multipart form field named `file`, sends it to Cloudinary, then stores its metadata in PostgreSQL.
+```sh
+cp .env.example .env
+```
+
+Isi kredensial Cloudinary di `.env` jika ingin mencoba upload. Nilai host, port, database, dan URL API juga diatur di file itu.
+
+Pasang dependensi dan siapkan PostgreSQL:
+
+```sh
+bun install
+uv sync --project apps/server
+make db-up
+make db-upgrade
+```
+
+Jalankan API dan frontend bersamaan dengan Turborepo dari root repository:
+
+```sh
+bun run dev
+```
+
+Turborepo membuka TUI interaktif untuk melihat log dan status kedua proses. Tekan `Ctrl+C` untuk menghentikan keduanya.
+
+Buka `http://localhost:5173` untuk frontend dan `http://127.0.0.1:8000/docs` untuk dokumentasi API. Jika port di `.env` diubah, gunakan port yang baru. `GET /api/health` memeriksa koneksi PostgreSQL. `POST /api/uploads` menerima multipart field bernama `file`, mengunggahnya ke Cloudinary, lalu menyimpan metadatanya di PostgreSQL.
+
+Untuk menjalankan satu proses secara terpisah, gunakan `make api` atau `make web`. Untuk menghentikan PostgreSQL, jalankan `make db-down`.
 
 ## Packages
 

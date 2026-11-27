@@ -3,10 +3,13 @@
   "private": true,
   "packageManager": "bun@1.4.4",
   "trustedDependencies": ["esbuild"],
-  "workspaces": ["apps/web", "packages/shared", "packages/ui"],
+  "workspaces": ["apps/server", "apps/web", "packages/shared", "packages/ui"],
   "scripts": {
-    "dev": "bun run --filter @wasteloop/web dev",
-    "build": "bun run --filter @wasteloop/web build",
-    "typecheck": "bun run --filter @wasteloop/web typecheck"
+    "dev": "turbo run dev --ui=tui",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
   }
 }

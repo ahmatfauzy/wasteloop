@@ -1,0 +1,7 @@
+{
+  "name": "@wasteloop/server",
+  "private": true,
+  "scripts": {
+    "dev": "uv run --project . python -m app.run"
+  }
+}
