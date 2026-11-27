@@ -2,19 +2,11 @@
   "name": "wasteloop-ai",
   "private": true,
   "packageManager": "bun@1.4.4",
-  "trustedDependencies": ["@prisma/engines", "esbuild", "prisma"],
-  "overrides": {
-    "effect": "^3.22.1"
-  },
-  "workspaces": ["apps/web", "packages/*"],
+  "trustedDependencies": ["esbuild"],
+  "workspaces": ["apps/web", "packages/shared", "packages/ui"],
   "scripts": {
     "dev": "bun run --filter @wasteloop/web dev",
     "build": "bun run --filter @wasteloop/web build",
-    "typecheck": "bun run --filter @wasteloop/web typecheck",
-    "db:generate": "bun run --filter @wasteloop/db db:generate",
-    "db:validate": "bun run --filter @wasteloop/db db:validate",
-    "db:migrate": "bun run --filter @wasteloop/db db:migrate",
-    "db:deploy": "bun run --filter @wasteloop/db db:deploy",
-    "db:studio": "bun run --filter @wasteloop/db db:studio"
+    "typecheck": "bun run --filter @wasteloop/web typecheck"
   }
 }

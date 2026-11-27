@@ -5,13 +5,16 @@ description = "FastAPI service for Wasteloop"
 requires-python = ">=3.11"
 dependencies = [
   "cloudinary>=1.41,<2",
+  "alembic>=1.14,<2",
   "fastapi>=0.115,<1",
-  "psycopg[binary]>=3.2,<4",
   "pydantic-settings>=2.7,<3",
   "python-multipart>=0.0.20,<1",
-  "sqlalchemy>=2.0,<3",
   "uvicorn[standard]>=0.34,<1",
+  "wasteloop-db",
 ]
+
+[tool.uv.sources]
+wasteloop-db = { path = "../../packages/db", editable = true }
 
 [tool.ruff]
 line-length = 100

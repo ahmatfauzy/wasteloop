@@ -6,10 +6,10 @@ Monorepo starter with a React + TypeScript frontend, FastAPI backend, PostgreSQL
 
 ```text
 apps/
-  server/       FastAPI application
+  server/       FastAPI application and Alembic migrations
   web/          React application (Vite)
 packages/
-  db/           Prisma schema, migrations, and client
+  db/           Shared SQLAlchemy models and engine
   shared/       TypeScript API response types
   ui/           Tailwind theme and shared shadcn/ui components
 compose.yaml    Local PostgreSQL service
@@ -19,31 +19,31 @@ compose.yaml    Local PostgreSQL service
 
 - Bun 1.4.4 or newer
 - Python 3.11 or newer
+- uv for Python dependencies
 - Docker with the Compose plugin, for the local PostgreSQL service
 
 ## Run locally
 
-1. Copy `.env.example` to `.env` and set your Cloudinary credentials.
+1. Copy `.env.example` to `.env`; set hosts, ports, database credentials, and Cloudinary credentials there. Runtime configuration has no code defaults.
 2. Start PostgreSQL with `make db-up`.
 3. Install monorepo dependencies with `bun install`.
-4. Generate Prisma Client with `bun run db:generate`.
-5. Apply the local PostgreSQL schema with `bun run db:migrate`.
-6. Install the API dependencies with `cd apps/server && python3 -m venv .venv && .venv/bin/pip install -e .`.
-7. In one terminal, run `make api`; in another, run `make web`.
-8. Open the Vite URL shown in the terminal, normally `http://localhost:5173`.
+4. Install the API and local database package with `uv sync --project apps/server`.
+5. Apply the PostgreSQL schema with `make db-upgrade`.
+6. In one terminal, run `make api`; in another, run `make web`.
+7. Open the Vite URL shown in the terminal, normally `http://localhost:5173`.
 
-The API docs are available at `http://localhost:8000/docs`. `GET /api/health` checks PostgreSQL connectivity. `POST /api/uploads` accepts a multipart form field named `file` and sends it to the configured Cloudinary folder.
+The API docs are available at `http://localhost:8000/docs`. `GET /api/health` checks PostgreSQL connectivity. `POST /api/uploads` accepts a multipart form field named `file`, sends it to Cloudinary, then stores its metadata in PostgreSQL.
 
 ## Packages
 
-- `packages/db` owns the Prisma schema, migrations, and generated TypeScript client. Prisma Client is for Node.js/TypeScript; the FastAPI service stays in Python and currently uses PostgreSQL only for its health check.
+- `packages/db` owns the shared SQLAlchemy base, engine factory, and `UploadedAsset` model. Alembic migrations live in `apps/server/migrations`.
 - `packages/ui` holds shared shadcn/ui components, Tailwind CSS v4 theme tokens, and the `cn` class helper. Add components from `apps/web` with `bunx shadcn@latest add <component>`.
 - `packages/shared` holds TypeScript API response types.
 
-Run `bun run db:migrate` for local development. For deployment, run `bun run db:deploy` against the target database after setting `DATABASE_URL`.
+Run `make db-upgrade` to apply local migrations. The upload route removes the Cloudinary file if saving its metadata fails.
 
 ## Environment
 
-`DATABASE_URL` uses the SQLAlchemy `postgresql+psycopg` driver; the Prisma config normalizes it to a standard PostgreSQL URL. `WEB_ORIGINS` accepts a comma-separated list of browser origins. Cloudinary credentials stay in `.env`, which is ignored by Git.
+`DATABASE_URL`, `WEB_ORIGINS`, and `VITE_API_BASE_URL` derive from the related database and port entries in `.env`. `WEB_HOST` and `WEB_PORT` configure Vite; `API_HOST` and `API_PORT` configure Uvicorn. PostgreSQL image, port, and credentials are also read from `.env`. `.env.example` is only a template; `.env` is ignored by Git.
 
 The React screen is a technical starter page, drafted without product visual direction. Its initial design dials are ENERGY 1 / RHYTHM 1 / MOTION 1. It provides API loading, error, and connected states plus a keyboard-accessible refresh control.
