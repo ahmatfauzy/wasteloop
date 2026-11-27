@@ -1,0 +1,18 @@
+[project]
+name = "wasteloop-server"
+version = "0.1.0"
+description = "FastAPI service for Wasteloop"
+requires-python = ">=3.11"
+dependencies = [
+  "cloudinary>=1.41,<2",
+  "fastapi>=0.115,<1",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.7,<3",
+  "python-multipart>=0.0.20,<1",
+  "sqlalchemy>=2.0,<3",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
